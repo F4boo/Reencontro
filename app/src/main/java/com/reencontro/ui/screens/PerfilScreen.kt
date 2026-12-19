@@ -42,7 +42,8 @@ fun PerfilScreen(
     objetos: List<ObjetoPerdido>,
     buscarTelefone: ((String?, String?) -> Unit) -> Unit,
     salvarTelefone: (String, (Boolean, String?) -> Unit) -> Unit,
-    excluirObjeto: (String, (Boolean, String?) -> Unit) -> Unit
+    excluirObjeto: (String, (Boolean, String?) -> Unit) -> Unit,
+    aoSair: () -> Unit
 ) {
     val contexto = LocalContext.current
 
@@ -56,8 +57,14 @@ fun PerfilScreen(
         mutableStateOf<ObjetoPerdido?>(null)
     }
 
+    var confirmarSaida by remember {
+        mutableStateOf(false)
+    }
+
     // Carrega o telefone salvo no Firebase
-    LaunchedEffect(Unit) {
+    LaunchedEffect(usuarioId) {
+        carregandoTelefone = true
+
         buscarTelefone { telefone, erro ->
             carregandoTelefone = false
 
@@ -367,6 +374,27 @@ fun PerfilScreen(
                 }
             }
 
+            Spacer(modifier = Modifier.height(30.dp))
+
+            // Botão para sair da conta
+            Button(
+                onClick = {
+                    confirmarSaida = true
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = VerdeEscuro
+                ),
+                shape = RoundedCornerShape(30.dp),
+                modifier = Modifier
+                    .fillMaxWidth(0.78f)
+                    .height(52.dp)
+            ) {
+                Text(
+                    text = "Sair da conta",
+                    color = FundoCard
+                )
+            }
+
             Spacer(modifier = Modifier.height(20.dp))
         }
     }
@@ -427,6 +455,47 @@ fun PerfilScreen(
             containerColor = FundoCard
         )
     }
+
+    // Confirmação antes de sair da conta
+    if (confirmarSaida) {
+        AlertDialog(
+            onDismissRequest = {
+                confirmarSaida = false
+            },
+            title = {
+                Text("Sair da conta?")
+            },
+            text = {
+                Text("Tem certeza de que deseja sair da sua conta?")
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        confirmarSaida = false
+                        aoSair()
+                    }
+                ) {
+                    Text(
+                        "Sair",
+                        color = VerdeEscuro
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        confirmarSaida = false
+                    }
+                ) {
+                    Text(
+                        "Cancelar",
+                        color = VerdeTexto
+                    )
+                }
+            },
+            containerColor = FundoCard
+        )
+    }
 }
 
 @Composable
@@ -472,3 +541,4 @@ private fun CampoPerfil(
             .height(56.dp)
     )
 }
+

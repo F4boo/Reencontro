@@ -1,3 +1,4 @@
+
 package com.reencontro.ui.screens
 
 import androidx.activity.compose.BackHandler
@@ -38,6 +39,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.reencontro.data.repository.CorrespondenciaObjetos
 import com.reencontro.model.ObjetoPerdido
 import com.reencontro.ui.components.MapaReencontro
 
@@ -54,7 +56,13 @@ private data class ItemNavegacao(
 @Composable
 fun HomeScreen(
     objetos: List<ObjetoPerdido>,
+    objetosPerdidos: List<ObjetoPerdido>,
+    correspondencias: List<CorrespondenciaObjetos>,
     onCadastrarObjeto: (
+        ObjetoPerdido,
+        (Boolean, String?) -> Unit
+    ) -> Unit,
+    onRegistrarObjetoPerdido: (
         ObjetoPerdido,
         (Boolean, String?) -> Unit
     ) -> Unit,
@@ -62,7 +70,9 @@ fun HomeScreen(
     usuarioId: String,
     buscarTelefone: ((String?, String?) -> Unit) -> Unit,
     salvarTelefone: (String, (Boolean, String?) -> Unit) -> Unit,
-    excluirObjeto: (String, (Boolean, String?) -> Unit) -> Unit
+    excluirObjeto: (String, (Boolean, String?) -> Unit) -> Unit,
+    excluirObjetoPerdido: (String, (Boolean, String?) -> Unit) -> Unit,
+    aoSair: () -> Unit
 ) {
 
     var paginaSelecionada by remember {
@@ -156,7 +166,6 @@ fun HomeScreen(
                             modifier = Modifier.weight(0.8f)
                         )
 
-                        // MAPA DO GOOGLE
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -244,12 +253,17 @@ fun HomeScreen(
                 "Buscar" -> {
                     BuscaScreen(
                         objetos = objetos,
+                        objetosPerdidos = objetosPerdidos,
+                        correspondencias = correspondencias,
                         onObjetoSelecionado = { objeto ->
                             objetoSelecionado = objeto
                         },
-                        modifier = Modifier.padding(
-                            bottom = paddingValues.calculateBottomPadding()
-                        )
+                        onCadastrarObjetoPerdido = onRegistrarObjetoPerdido,
+                        onExcluirObjetoPerdido = excluirObjetoPerdido,
+                        modifier = Modifier
+                            .padding(
+                                bottom = paddingValues.calculateBottomPadding()
+                            )
                     )
                 }
 
@@ -261,7 +275,8 @@ fun HomeScreen(
                         objetos = objetos,
                         buscarTelefone = buscarTelefone,
                         salvarTelefone = salvarTelefone,
-                        excluirObjeto = excluirObjeto
+                        excluirObjeto = excluirObjeto,
+                        aoSair = aoSair
                     )
                 }
 
