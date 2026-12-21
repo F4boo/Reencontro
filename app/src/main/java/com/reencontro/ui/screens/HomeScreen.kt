@@ -173,7 +173,11 @@ fun HomeScreen(
                                 .clip(RoundedCornerShape(20.dp))
                         ) {
                             MapaReencontro(
-                                modifier = Modifier.fillMaxSize()
+                                objetos = objetos,
+                                modifier = Modifier.fillMaxSize(),
+                                onObjetoSelecionado = { objeto ->
+                                    objetoSelecionado = objeto
+                                }
                             )
                         }
 
@@ -245,9 +249,15 @@ fun HomeScreen(
                 }
 
                 "Publicar" -> {
-                    PublicarScreen(
-                        onCadastrarObjeto = onCadastrarObjeto
-                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(paddingValues)
+                    ) {
+                        PublicarScreen(
+                            onCadastrarObjeto = onCadastrarObjeto
+                        )
+                    }
                 }
 
                 "Buscar" -> {

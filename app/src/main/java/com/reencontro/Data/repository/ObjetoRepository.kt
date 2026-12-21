@@ -98,6 +98,8 @@ class ObjetoRepository {
                     "usuarioId" to usuarioId,
                     "imagemUrl" to objeto.imagemUrl,
                     "contato" to telefone,
+                    "latitude" to objeto.latitude,
+                    "longitude" to objeto.longitude,
                     "criadoEm" to FieldValue.serverTimestamp()
                 )
 

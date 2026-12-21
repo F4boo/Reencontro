@@ -1,3 +1,4 @@
+
 package com.reencontro.model
 
 data class ObjetoPerdido(
@@ -8,5 +9,7 @@ data class ObjetoPerdido(
     val data: String = "",
     val usuarioId: String = "",
     val imagemUrl: String = "",
-    val contato: String = ""
+    val contato: String = "",
+    val latitude: Double? = null,
+    val longitude: Double? = null
 )
